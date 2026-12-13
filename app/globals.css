@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* "Warm paper" theme: cream page, white cards, ink text, one indigo accent. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --color-paper: #faf8f5;      /* page background */
+  --color-bubble: #f6f3ee;     /* message bubbles, quiet fills */
+  --color-line: #ece7df;       /* card borders, dividers */
+  --color-line-strong: #d6cec2;/* dashed borders, inputs */
+  --color-ink: #1f2430;        /* main text */
+  --color-soft: #6b6560;       /* secondary text */
+  --color-faint: #8a8178;      /* captions */
+
+  --color-accent: #4f46e5;     /* the only action colour */
+  --color-accent-hover: #4338ca;
+  --color-accent-soft: #eef0ff;
+
+  --color-ok-bg: #e7f6ef;      /* confirmed */
+  --color-ok-fg: #065f46;
+  --color-ok-line: #a7dcc4;
+  --color-ask-bg: #fef3c7;     /* needs clarifying */
+  --color-ask-fg: #92400e;
+  --color-ask-line: #f4d58a;
+  --color-gap-bg: #f5f5f4;     /* not mentioned */
+  --color-gap-fg: #57534e;
+  --color-gap-line: #a8a29e;
+  --color-must: #be123c;       /* "Must know before quoting" only */
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+
+/* A short pulse when a quote is selected from a card, so the eye finds it. */
+@keyframes mark-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(79 70 229 / 0.45); }
+  100% { box-shadow: 0 0 0 10px rgb(79 70 229 / 0); }
+}
+.mark-selected {
+  animation: mark-pulse 0.9s ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-selected { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .print-area li, .print-area section { break-inside: avoid; }
+  .print-area button { display: none !important; }
+  .print-area input[type="checkbox"] { visibility: visible !important; }
+}

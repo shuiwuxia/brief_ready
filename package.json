@@ -1,0 +1,49 @@
+{
+  "name": "brief_ready",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsx --test \"*.test.ts\" \"stage3/tests/*.test.ts\" \"tests/*.test.ts\"",
+    "test:stage3": "tsx --test \"stage3/tests/*.test.ts\"",
+    "stress": "tsx stress.ts",
+    "try": "tsx --env-file=.env.local try-pipeline.ts",
+    "hard": "tsx --env-file=.env.local hardcases/run-live.ts",
+    "hard:list": "tsx hardcases/run-live.ts --list",
+    "typecheck": "tsc --noEmit -p .",
+    "dev:db": "tsx scripts/dev-db.ts",
+    "dev:llm": "tsx scripts/fake-llm.ts",
+    "build:extension": "tsx scripts/build-extension.ts",
+    "e2e": "bash scripts/e2e.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.3",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "jsdom": "^31.2.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "pg": "^8.23.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7"
+  }
+}

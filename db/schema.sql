@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS answer_links (
+  id          text PRIMARY KEY,
+  owner_hash  text NOT NULL,
+  from_name   text NOT NULL DEFAULT '',
+  questions   jsonb NOT NULL,
+  answers     jsonb,
+  status      text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'answered', 'revoked')),
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  expires_at  timestamptz NOT NULL,
+  answered_at timestamptz
+);
+
+CREATE INDEX IF NOT EXISTS answer_links_expires_idx ON answer_links (expires_at);
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key    text NOT NULL,
+  bucket bigint NOT NULL,
+  hits   integer NOT NULL DEFAULT 0,
+  PRIMARY KEY (key, bucket)
+);

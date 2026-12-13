@@ -1,0 +1,11 @@
+node_modules/
+.env.local
+.env*.local
+hardcases/reports/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+extension/dist/
+.scratch/
+e2e/out/
