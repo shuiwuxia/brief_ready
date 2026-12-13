@@ -165,4 +165,4 @@ More in [ROADMAP.md](ROADMAP.md).
 
 ## Team
 
-M. Sri Kruthi (tech lead, backend and AI pipeline) and A. Ranvitha Reddy (frontend, product and testing). B.Tech students, IIIT Raichur.
+M. Sri Kruthi (tech lead, backend and AI pipeline) and A. Ranvitha Reddy (frontend, product and testing). B.Tech students.
