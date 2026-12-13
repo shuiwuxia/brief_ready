@@ -3,7 +3,7 @@
 **Know what the client agreed to before you quote.**
 BriefReady reads a client's request (email, Slack or WhatsApp text), shows what they clearly asked for, what is vague and what is missing, builds a brief from confirmed details only, sends the right questions, and warns you when a later message goes beyond what was agreed.
 
-Live app: https://brief-ready-green.vercel.app
+Live app: https://brief-ready-gray-theta.vercel.app
 
 The core promise: **every point the app shows is backed by the client's exact words.** The AI only *proposes*; our own code checks each proposal against the source text and drops anything it cannot find. Nothing unproven reaches the brief.
 
@@ -42,8 +42,8 @@ The extension install steps are on the **Email & chat** page for every signed-in
 **You need:** Node.js 20.9 or newer (22 recommended) and npm. A Gemini API key is optional (see below).
 
 ```bash
-git clone https://github.com/srikruthi-tech/BriefReady.git
-cd BriefReady
+git clone https://github.com/shuiwuxia/brief_ready.git
+cd brief_ready
 npm install
 cp .env.example .env.local      # on Windows: copy .env.example .env.local
 npm run dev                      # open http://localhost:3000
@@ -166,4 +166,3 @@ More in [ROADMAP.md](ROADMAP.md).
 ## Team
 
 M. Sri Kruthi (tech lead, backend and AI pipeline) and A. Ranvitha Reddy (frontend, product and testing). B.Tech students, IIIT Raichur.
-# brief_ready

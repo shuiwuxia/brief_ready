@@ -5,7 +5,7 @@
   "description": "Check a client's message for what is clear, vague or missing, and get warned when a later message goes beyond what you agreed. Nothing is read from the page. You paste the client's message and press a button.",
   "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "permissions": ["storage"],
-  "host_permissions": ["https://brief-ready-green.vercel.app/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "host_permissions": ["https://brief-ready-gray-theta.vercel.app/*", "http://localhost/*", "http://127.0.0.1/*"],
   "optional_host_permissions": ["https://*/*"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [
