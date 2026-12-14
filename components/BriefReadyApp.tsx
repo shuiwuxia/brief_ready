@@ -436,14 +436,14 @@ export default function BriefReadyApp({ user }: { user: AccountUser }) {
           )}
           <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(31,36,48,0.04)] sm:p-7">
             {busy ? <Loading /> : (
-              <MessageInput value={draft} onChange={setDraft} maskPII={maskPII} onMaskPII={setMaskPII} onSubmit={() => void check()}
+              <MessageInput value={draft} onChange={setDraft} maskPII={maskPII} onMaskPII={setMaskPII} onSubmit={() => void check()} synced={user.kind === "google"}
                 busy={busy} error={error} onCancelEdit={editingFrom ? () => { setView("results"); setEditingFrom(null); } : undefined} />
             )}
           </div>
           {!editingFrom && !busy && (
             <>
               <div className="flex flex-col items-center gap-2 text-center">
-                <p className="text-sm text-soft">Just looking around? No account or sign-up needed.</p>
+                <p className="text-sm text-soft">Just looking around? Try an example.</p>
                 <Button variant="secondary" icon="check" onClick={() => { setDraft(SAMPLES[0].text); void check(SAMPLES[0].text); }}>Try the demo with an example message</Button>
               </div>
               <HowItWorks />

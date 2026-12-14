@@ -67,7 +67,7 @@ export default async function Page() {
           <li>It <b>does not read</b> your inbox or your chats. You copy the client&apos;s message and paste it into the panel yourself.</li>
           <li>Only what you paste is sent for checking, and only when you press a button.</li>
           <li>Email addresses and phone numbers are hidden from the AI before anything is sent.</li>
-          <li>Your locked scope is saved in your own browser. BriefReady&apos;s server keeps no copy of your conversations.</li>
+          <li>The extension saves nothing on the BriefReady server. Your locked scope stays in your own browser.</li>
           <li>It asks for permission only for Gmail, WhatsApp Web and the BriefReady server.</li>
         </ul>
       </section>

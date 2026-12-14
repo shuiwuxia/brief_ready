@@ -33,6 +33,11 @@ with sync_playwright() as p:
         try: ph.wait_for_selector("text=Overview", timeout=10000); opened = True
         except Exception: opened = False
         check("it opens with the full brief", opened)
+    # the saved-where wording matches the account type
+    c5 = b.new_context(); c5.add_cookies([google_cookie(SECRET, "Sync User", "fresh-" + EMAIL)]); pg2 = c5.new_page(); pg2.goto(BASE); pg2.wait_for_selector("#client-message", timeout=15000); pg2.wait_for_timeout(1000)
+    check("Google user is told briefs are also on the account", pg2.get_by_text("Saved on this device and your account").count() == 1)
+    check("no 'only in this browser' for a Google user", pg2.get_by_text("Saved only in this browser").count() == 0)
+    check("no stale 'no account needed' line", pg2.get_by_text("No account or sign-up needed").count() == 0)
     # a different Google account sees nothing
     c3 = b.new_context(); c3.add_cookies([google_cookie(SECRET, "Other", "other-" + EMAIL)])
     o = c3.new_page(); o.goto(BASE); o.wait_for_timeout(4000)
@@ -40,6 +45,7 @@ with sync_playwright() as p:
     # demo account is never synced
     c4 = b.new_context(); d = c4.new_page(); login(d); d.goto(BASE); d.wait_for_timeout(4000)
     check("demo account does not see it", d.get_by_text("Your recent briefs").count() == 0)
+    check("demo user is told briefs stay in this browser", d.get_by_text("Saved only in this browser").count() == 1)
     # API is closed to demo / signed-out
     r = b.new_context().request.get(BASE + "/api/briefs"); check("signed-out API call gets 401", r.status == 401)
     r = c4.request.get(BASE + "/api/briefs"); check("demo API call gets 401", r.status == 401)

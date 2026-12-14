@@ -30,8 +30,8 @@ function ExamplesMenu({ onPick }: { onPick: (text: string) => void }) {
   );
 }
 
-function RecentMenu({ recent, currentId, onOpen, onClear }: {
-  recent: Session[]; currentId: string | null; onOpen: (s: Session) => void; onClear: () => void;
+function RecentMenu({ recent, currentId, onOpen, onClear, synced }: {
+  synced?: boolean; recent: Session[]; currentId: string | null; onOpen: (s: Session) => void; onClear: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useDismiss(open, () => setOpen(false));
@@ -43,7 +43,7 @@ function RecentMenu({ recent, currentId, onOpen, onClear }: {
       </Button>
       {open && (
         <div role="menu" className="absolute right-0 z-40 mt-2 w-80 rounded-2xl border border-line bg-white p-1.5 shadow-lg">
-          <p className="px-3 pb-1 pt-2 text-xs text-faint">Your recent briefs (saved in this browser only)</p>
+          <p className="px-3 pb-1 pt-2 text-xs text-faint">{synced ? "Your recent briefs (saved on this device and your account)" : "Your recent briefs (saved in this browser only)"}</p>
           {recent.length === 0 && <p className="px-3 py-2 text-sm text-soft">Nothing saved yet.</p>}
           <div className="max-h-72 overflow-y-auto">
             {recent.map((s) => (
@@ -89,7 +89,7 @@ export function HeaderBar(props: {
             <Icon name="mail" className="h-4 w-4 sm:hidden" aria-hidden="true" /><span className="hidden sm:inline">Email &amp; chat</span><span className="sr-only sm:hidden">Email and chat</span>
           </Link>
           <ExamplesMenu onPick={props.onExample} />
-          <RecentMenu recent={props.recent} currentId={props.currentId} onOpen={props.onOpen} onClear={props.onClear} />
+          <RecentMenu recent={props.recent} currentId={props.currentId} onOpen={props.onOpen} onClear={props.onClear} synced={props.user.kind === "google"} />
           <Button variant="dark" icon="plus" onClick={props.onNew} ariaLabel="New request"><span className="hidden sm:inline">New</span></Button>
           <AccountMenu user={props.user} />
         </nav>

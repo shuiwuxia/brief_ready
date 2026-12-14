@@ -15,6 +15,8 @@ export const MAX_CHARS = 20_000;
 export function MessageInput(props: {
   value: string; onChange: (v: string) => void; maskPII: boolean; onMaskPII: (v: boolean) => void;
   onSubmit: () => void; busy: boolean; error: string | null; onCancelEdit?: () => void;
+  /** True for Google sign-in: briefs are also kept on the account. */
+  synced?: boolean;
 }) {
   const { value, busy } = props;
   const tooLong = value.length > MAX_CHARS;
@@ -93,7 +95,7 @@ export function MessageInput(props: {
         </Button>
         {props.onCancelEdit && !busy && <Button variant="ghost" onClick={props.onCancelEdit}>Cancel</Button>}
         <span className="flex items-center gap-1.5 text-xs text-faint">
-          <Icon name="lock" className="h-3.5 w-3.5" /> Saved only in this browser
+          <Icon name="lock" className="h-3.5 w-3.5" /> {props.synced ? "Saved on this device and your account" : "Saved only in this browser"}
         </span>
       </div>
     </form>
