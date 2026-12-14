@@ -4,7 +4,7 @@ Run on 12 December 2026. Everything below was run, and everything that failed al
 
 ## 1. Automated tests: `npm test`
 
-**275 tests, 275 pass, 0 fail.**
+**276 tests, 276 pass, 0 fail.**
 
 | Area | File | Tests |
 |---|---|---|
@@ -17,7 +17,7 @@ Run on 12 December 2026. Everything below was run, and everything that failed al
 | Client answer links | `tests/links.test.ts` | 16 |
 | Scope-creep alarm | `tests/scope.test.ts` | 33 |
 | Extension side panel | `tests/panel.test.ts` | 11 |
-| Sign-in cookies and Google token checks | `tests/auth.test.ts` | 4 |
+| Sign-in cookies, Google token checks, demo login | `tests/auth.test.ts` | 5 |
 | Briefs saved on a Google account (only Google users, one account cannot see another's, newer copy wins, size and rate limits) | `tests/briefs.test.ts` | 10 |
 
 Examples of what these prove: a quote that is not in the client's text is dropped; prompt-injection text inside a message is neutralised; a forged login cookie is refused; a second submission of an answer link is refused; a slow AI falls back to the scanner instead of hanging; an oversized request gets a 413; the scope alarm discards an AI flag whose quote is invented; the panel sends only what was pasted.
@@ -36,6 +36,7 @@ Real Chromium, driven by Playwright. The AI is a fake Gemini server so runs are 
 | 6 | Extension in Chromium | The packaged extension loaded unpacked; audit through its background worker; lock survives reload; nothing injected on other sites |
 | 7 | Mobile layout | 375 px wide: no sideways scrolling on any screen |
 | 8 | Briefs on a second device | A brief made in one browser appears in a second browser for the same Google account; another account and the demo account see nothing; signed-out and demo API calls get 401 |
+| 9 | Demo sign-in and mailbox | Demo email and password are shown and pre-filled; a wrong password gets a clear message; Inbox, Starred, Sent, Drafts and Spam all work; Compose, Send, saved drafts, Star, Report spam and Not spam, Forward and search work; state survives a reload; mobile folder tabs |
 
 ## 3. Not covered
 

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "../lib/demoCredentials";
 
 const MESSAGES: Record<string, string> = {
   "google-not-set-up": "Sign in with Google isn't set up on this server yet. You can still use the demo account.",
@@ -22,12 +23,15 @@ function GoogleG() {
 export function LoginScreen({ notice }: { notice?: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [email, setEmail] = useState(DEMO_EMAIL);
+  const [password, setPassword] = useState(DEMO_PASSWORD);
 
-  async function demo() {
+  async function demo(e?: React.FormEvent) {
+    e?.preventDefault();
     if (busy) return;
     setBusy(true); setError(null);
     try {
-      const res = await fetch("/api/auth/demo", { method: "POST" });
+      const res = await fetch("/api/auth/demo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
       const j = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (!res.ok || !j?.ok) { setError(j?.error ?? "Couldn't start the demo. Please try again."); setBusy(false); return; }
       window.location.href = "/";
@@ -49,14 +53,29 @@ export function LoginScreen({ notice }: { notice?: string }) {
           <GoogleG /> Sign in with Google
         </a>
         <div className="my-5 flex items-center gap-3 text-xs text-faint" aria-hidden="true"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div>
-        <button type="button" onClick={demo} disabled={busy}
-          className="h-12 w-full rounded-xl bg-ink text-[15px] font-medium text-white hover:bg-ink/85 disabled:opacity-60">
-          {busy ? "Opening the demo…" : "Use the demo account"}
-        </button>
-        <p className="mt-3 text-center text-xs text-soft">No sign-up. The demo account also gives you a practice mailbox and chat to try the browser extension on.</p>
+        <form onSubmit={demo} aria-label="Demo account sign-in">
+          <p className="mb-2 text-sm font-semibold text-ink">Demo account</p>
+          <div className="rounded-2xl bg-bubble p-3 text-sm text-ink">
+            <p>Email: <b className="select-all">{DEMO_EMAIL}</b></p>
+            <p>Password: <b className="select-all">{DEMO_PASSWORD}</b></p>
+          </div>
+          <div className="mt-3 space-y-2">
+            <label className="block text-xs font-medium text-soft" htmlFor="demo-email">Email</label>
+            <input id="demo-email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)}
+              className="h-11 w-full rounded-xl border border-line-strong px-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-accent/30" />
+            <label className="block text-xs font-medium text-soft" htmlFor="demo-password">Password</label>
+            <input id="demo-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)}
+              className="h-11 w-full rounded-xl border border-line-strong px-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-accent/30" />
+          </div>
+          <button type="submit" disabled={busy}
+            className="mt-3 h-12 w-full rounded-xl bg-ink text-[15px] font-medium text-white hover:bg-ink/85 disabled:opacity-60">
+            {busy ? "Opening the demo…" : "Use the demo account"}
+          </button>
+        </form>
+        <p className="mt-3 text-center text-xs text-soft">Already filled in for you. The demo account also gives you a practice mailbox and chat to try the browser extension on.</p>
         {shown && <p role="alert" className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-sm text-must">{shown}</p>}
       </div>
-      <p className="mt-6 text-center text-xs text-faint">Your briefs are saved only in this browser.</p>
+      <p className="mt-6 text-center text-xs text-faint">Demo briefs are saved only in this browser. Google users' briefs follow them to other devices.</p>
     </main>
   );
 }

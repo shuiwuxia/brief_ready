@@ -25,6 +25,10 @@ const SPEC: PracticeSpec = {
       { id: "l1", from: "client", name: "Ravi Kumar", time: "Yesterday", text: "Are you free for lunch on Friday? The new place near the station is supposed to be good." } ] },
     { id: "news", title: "This week in design", contact: "Design Weekly", email: "hello@designweekly.example", time: "Mon", messages: [
       { id: "n1", from: "client", name: "Design Weekly", time: "Mon", text: "Five new typefaces worth trying, and how one studio rebuilt its portfolio in a weekend." } ] },
+    { id: "spam1", folder: "spam", title: "You have won a free holiday!!!", contact: "Prize Desk", email: "claim@prize-desk.example", time: "Sun", messages: [
+      { id: "s1", from: "client", name: "Prize Desk", time: "Sun", text: "Congratulations! You have been selected for a free holiday. Click the link and send us your card details to claim it today." } ] },
+    { id: "spam2", folder: "spam", title: "Cheap watches, 90% off", contact: "Deals4U", email: "offers@deals4u.example", time: "Sat", messages: [
+      { id: "s2", from: "client", name: "Deals4U", time: "Sat", text: "Luxury watches at unbeatable prices. Limited stock. Order now before they are gone." } ] },
   ],
 };
 

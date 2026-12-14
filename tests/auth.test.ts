@@ -32,3 +32,18 @@ test("id_token checks", () => {
   assert.equal(profileFromIdToken(tok({ ...good, email_verified: false }), "cid", 1_000), null);
   assert.equal(profileFromIdToken("nope", "cid"), null);
 });
+
+import { POST as demoLogin } from "../app/api/auth/demo/route";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "../lib/demoCredentials";
+const demoReq = (body?: unknown) => new Request("http://x/api/auth/demo", { method: "POST", body: body === undefined ? undefined : JSON.stringify(body) });
+test("demo login: shown credentials work, wrong ones are refused, no body still works", async () => {
+  assert.equal((await demoLogin(demoReq({ email: DEMO_EMAIL, password: DEMO_PASSWORD }))).status, 200);
+  assert.equal((await demoLogin(demoReq({ email: DEMO_EMAIL.toUpperCase(), password: DEMO_PASSWORD }))).status, 200);
+  assert.equal((await demoLogin(demoReq())).status, 200);
+  for (const bad of [{ email: DEMO_EMAIL, password: "nope" }, { email: "x@y.z", password: DEMO_PASSWORD }, { email: 1, password: 2 }, {}]) {
+    const r = await demoLogin(demoReq(bad));
+    assert.equal(r.status, 401);
+    assert.ok(!r.headers.get("set-cookie"));
+  }
+  assert.equal((await demoLogin(new Request("http://x/api/auth/demo", { method: "POST", body: "{not json" }))).status, 401);
+});

@@ -13,7 +13,7 @@ export function AccountMenu({ user }: { user: AccountUser }) {
   }
   return (
     <div className="flex items-center gap-2">
-      <span className="hidden max-w-[160px] truncate rounded-full bg-bubble px-3 py-1 text-xs font-medium text-ink md:inline" title={user.email ?? user.name}>
+      <span className="max-w-[120px] truncate rounded-full bg-bubble px-3 py-1 text-xs font-medium text-ink sm:max-w-[160px]" title={user.email ?? user.name}>
         {user.kind === "demo" ? "Demo account" : user.name}
       </span>
       <button type="button" onClick={signOut} disabled={busy}
