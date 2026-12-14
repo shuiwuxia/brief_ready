@@ -31,7 +31,7 @@ What we built, what we chose not to build and why, and what comes next. Honest s
 2. Try the panel on real Gmail and WhatsApp accounts with testers; fix what breaks.
 3. One saved lock **per conversation** in the panel (needs a safe way to tell conversations apart without reading the page).
 4. Text-PDF upload with the extracted text shown for review before checking.
-5. Keep the brief and locks in the database for signed-in users, so they follow you across devices.
+5. Email sign-in for people without a Google account (Google users already get their briefs on every device).
 
 ## Later
 

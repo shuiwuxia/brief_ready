@@ -4,7 +4,7 @@ Run on 12 December 2026. Everything below was run, and everything that failed al
 
 ## 1. Automated tests: `npm test`
 
-**265 tests, 265 pass, 0 fail.**
+**275 tests, 275 pass, 0 fail.**
 
 | Area | File | Tests |
 |---|---|---|
@@ -18,6 +18,7 @@ Run on 12 December 2026. Everything below was run, and everything that failed al
 | Scope-creep alarm | `tests/scope.test.ts` | 33 |
 | Extension side panel | `tests/panel.test.ts` | 11 |
 | Sign-in cookies and Google token checks | `tests/auth.test.ts` | 4 |
+| Briefs saved on a Google account (only Google users, one account cannot see another's, newer copy wins, size and rate limits) | `tests/briefs.test.ts` | 10 |
 
 Examples of what these prove: a quote that is not in the client's text is dropped; prompt-injection text inside a message is neutralised; a forged login cookie is refused; a second submission of an answer link is refused; a slow AI falls back to the scanner instead of hanging; an oversized request gets a 413; the scope alarm discards an AI flag whose quote is invented; the panel sends only what was pasted.
 
@@ -34,6 +35,7 @@ Real Chromium, driven by Playwright. The AI is a fake Gemini server so runs are 
 | 5 | Upload, export, demo | Empty submit message; wrong type, binary and empty files rejected with a plain message; `.eml` read; double click; refresh; `.md` and `.csv` downloads; print view shows only the brief; "Try the demo" |
 | 6 | Extension in Chromium | The packaged extension loaded unpacked; audit through its background worker; lock survives reload; nothing injected on other sites |
 | 7 | Mobile layout | 375 px wide: no sideways scrolling on any screen |
+| 8 | Briefs on a second device | A brief made in one browser appears in a second browser for the same Google account; another account and the demo account see nothing; signed-out and demo API calls get 401 |
 
 ## 3. Not covered
 

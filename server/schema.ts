@@ -13,6 +13,13 @@ export const SCHEMA_STATEMENTS: readonly string[] = [
   answered_at timestamptz
 )`,
   `CREATE INDEX IF NOT EXISTS answer_links_expires_idx ON answer_links (expires_at)`,
+  `CREATE TABLE IF NOT EXISTS saved_briefs (
+  user_hash  text NOT NULL,
+  id         text NOT NULL,
+  data       jsonb NOT NULL,
+  updated_at bigint NOT NULL,
+  PRIMARY KEY (user_hash, id)
+)`,
   `CREATE TABLE IF NOT EXISTS rate_limits (
   key    text NOT NULL,
   bucket bigint NOT NULL,

@@ -19,7 +19,7 @@ The core promise: **every point the app shows is backed by the client's exact wo
 | **Client answer link** *(improvement 2)* | One click turns the questions into a private link. The client answers on their phone with no login. Answers come back into your brief on their own and the score updates. |
 | **Scope-creep alarm** *(improvement 3)* | Lock what was agreed. When the client writes again, paste the new message: BriefReady flags new work, a moved date, a changed budget or a conflict, each with the client's quote, and drafts two replies. |
 | **Browser extension** *(improvement 1)* | A side panel on Gmail and WhatsApp Web with the same audit and scope alarm. You copy the client's message and paste it into the panel. The extension never reads the page. |
-| **Sign-in** | "Sign in with Google", or "Use the demo account" with no sign-up. The demo account also opens a practice mailbox and chat for trying the extension. |
+| **Sign-in** | "Sign in with Google", or "Use the demo account" with no sign-up. The demo account also opens a practice mailbox and chat for trying the extension. Google users' briefs follow them to other devices. |
 
 Exports to Notion, Jira and Linear are **files you import yourself** (Markdown and CSV), not live connections.
 
@@ -98,13 +98,13 @@ Install: unzip → open `chrome://extensions` → turn on **Developer mode** →
 ## Tests
 
 ```bash
-npm test             # 265 automated tests (about 2 minutes)
+npm test             # 275 automated tests (about 2 minutes)
 npm run typecheck    # TypeScript
 npm run e2e          # browser journeys (needs: pip install playwright && playwright install chromium)
 npm run hard         # live Gemini hard cases (needs a real API key in .env.local)
 ```
 
-`npm run e2e` starts its own database, fake AI and app, and runs seven journeys in a real browser: the main journey, the answer link, the scope alarm, login plus the practice pages, upload plus export plus demo, the extension loaded in Chromium, and mobile layout. See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for what is covered and what is not.
+`npm run e2e` starts its own database, fake AI and app, and runs eight journeys in a real browser: the main journey, the answer link, the scope alarm, login plus the practice pages, upload plus export plus demo, the extension loaded in Chromium, mobile layout, and briefs following a Google user to a second device. See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for what is covered and what is not.
 
 ---
 
@@ -123,7 +123,7 @@ npm run hard         # live Gemini hard cases (needs a real API key in .env.loca
 ```
 
 - **Grounding.** Stage 3 keeps an item only if its quote is found in the client's text. Unconfirmed fields stay "To be confirmed", locked by code.
-- **Privacy.** Email addresses and phone numbers are replaced before text goes to the AI. Briefs live in your browser (localStorage). The database holds only answer links, which expire after 14 days.
+- **Privacy.** Email addresses and phone numbers are replaced before text goes to the AI. Briefs live in your browser (localStorage). If you sign in with Google, a copy is also kept on your account, filed under a hash of your email, so it follows you to another device; Clear data removes that copy too. Demo accounts are never synced. Answer links expire after 14 days.
 - **Answer links.** 128-bit random ids; the owner's key is stored only as a hash; one submission per link; answers go through the same verification as any reply.
 - **Scope alarm.** The AI proposes flags; code keeps a flag only if its quote is really in the new message, a changed date or amount really differs from the locked one, and the agreed point it points to exists. If the AI is down or slow, built-in rules still catch changed dates, changed amounts and "can you also add…" wording.
 - **Limits.** Message size caps, per-visitor rate limits, a time budget on every AI call so a slow AI cannot hang a page.

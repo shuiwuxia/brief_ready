@@ -13,7 +13,8 @@ import { createAnswerLink, getHealth, getOwnerResult, revokeAnswerLink } from ".
 import { requestAudit } from "../lib/auditClient";
 import { requestScopeCheck } from "../lib/scopeClient";
 import { lockFromAudit } from "../scope/lock";
-import { clearAllData, forgetCurrent, loadCurrentSession, loadSessions, saveSession } from "../lib/storage";
+import { clearAllData, forgetCurrent, loadCurrentSession, loadSessions, mergeSessions, saveSession } from "../lib/storage";
+import { clearBriefsOnAccount, pullBriefs, pushBrief } from "../lib/briefsClient";
 import { AuditBoard } from "./AuditBoard";
 import { BriefView } from "./BriefView";
 import { ConversationThread, Legend, MAX_CHARS, MessageInput, ReplyDrawer } from "./EvidencePane";
@@ -133,7 +134,29 @@ export default function BriefReadyApp({ user }: { user: AccountUser }) {
     const current = loadCurrentSession();
     if (current) { setSession(current); setMaskPII(current.maskPII); setView("results"); }
     void getHealth().then((r) => setLinkFeature(r.ok && r.features.answerLinks ? "on" : "off"));
+    // Signed in with Google: bring in the briefs saved on the account (the newer copy wins).
+    if (user.kind === "google") {
+      void pullBriefs().then(async (remote) => {
+        if (!remote) return;
+        const merged = mergeSessions(remote);
+        setRecent(merged);
+        const now = latest.current;
+        const newer = now ? merged.find((x) => x.id === now.id && x.updatedAt > now.updatedAt) : undefined;
+        if (newer) setSession(newer);
+        // Anything this device has that the account lacks (or has older) goes up too.
+        const known = new Map(remote.map((r) => [r.id, r.updatedAt]));
+        for (const mine of loadSessions()) if ((known.get(mine.id) ?? -1) < mine.updatedAt) await pushBrief(mine);
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Keep the account copy up to date shortly after each change (Google users only).
+  useEffect(() => {
+    if (user.kind !== "google" || !session) return;
+    const t = setTimeout(() => { void pushBrief(session); }, 1200);
+    return () => clearTimeout(t);
+  }, [session, user.kind]);
 
   const persist = (next: Session) => {
     setSession(next);
@@ -355,8 +378,9 @@ export default function BriefReadyApp({ user }: { user: AccountUser }) {
     setEditingFrom(session); setDraft(fullText(session)); setMaskPII(session.maskPII); setView("input"); setError(null);
   };
   const clearData = () => {
-    if (!window.confirm("Delete all saved briefs from this browser? This can't be undone.")) return;
+    if (!window.confirm(user.kind === "google" ? "Delete all saved briefs from this browser and your account? This can't be undone." : "Delete all saved briefs from this browser? This can't be undone.")) return;
     clearAllData(); setRecent([]); startNew(); show("All saved data cleared.");
+    if (user.kind === "google") void clearBriefsOnAccount();
   };
 
   // ---- selection (both directions) ----------------------------------------
