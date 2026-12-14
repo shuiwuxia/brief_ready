@@ -1,6 +1,6 @@
 # Test report
 
-Run on 12 December 2026. Everything below was run, and everything that failed along the way was fixed (see the end).
+Run on 14 December 2026. Everything below was run, and everything that failed along the way was fixed (see the end).
 
 ## 1. Automated tests: `npm test`
 
@@ -40,9 +40,8 @@ Real Chromium, driven by Playwright. The AI is a fake Gemini server so runs are 
 
 ## 3. Not covered
 
-- **Real Gmail and WhatsApp Web accounts.** We could not sign in to them. Journey 6 uses stand-in pages served at the real addresses. Because the extension only shows a panel and takes pasted text, a layout change on those sites cannot break reading, but their own styles or security rules could still affect the panel.
-- **Real Google sign-in.** It needs OAuth keys. The code checks the token's audience, issuer, expiry and verified email and is unit-tested, but the full round trip with Google was not run.
-- **Live Gemini inside the browser journeys.** The journeys use the fake AI. The real model was checked separately with `npm run hard` (hard cases) in earlier rounds.
+- **Real Gmail, WhatsApp Web, Google sign-in and live Gemini are checked by hand, not by the automated journeys.** Those services block automated sign-in and need private keys, so journeys 1 to 9 use stand-in pages at the real addresses, a signed test cookie and a fake AI so that runs are repeatable. The team tried the extension on real Gmail and WhatsApp Web, signed in with Google, and ran the deployed app with the live model. The real model was also checked with `npm run hard` (hard cases) in earlier rounds.
+- **Google token checks.** The code checks the token's audience, issuer, expiry and verified email, and this is unit-tested.
 - **Load testing.** Rate limits and size caps exist and are tested; we did not test heavy traffic.
 - **Accessibility audit.** Labels, focus order and keyboard use were built in; no screen-reader review.
 
@@ -58,3 +57,6 @@ Real Chromium, driven by Playwright. The AI is a fake Gemini server so runs are 
 | The Questions tab scrolled sideways on a phone | Fixed the layout |
 | An uploaded email got a messy title | The email's subject is used |
 | Reading Gmail and WhatsApp pages could break without warning | Replaced by paste |
+| A brief made on a laptop was missing on a phone, even for the same Google account | Briefs of Google users are now saved to the account and merged on sign-in (journey 8) |
+| Several mailbox buttons in the practice mail (Sent, Starred, Spam, Compose) did nothing | All folders and Compose now work (journey 9) |
+| Text said "saved only in this browser" for users whose briefs are also on their account | The wording now depends on the account type |

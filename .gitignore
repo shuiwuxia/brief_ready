@@ -9,3 +9,5 @@ next-env.d.ts
 extension/dist/
 .scratch/
 e2e/out/
+
+AGENTS.md
